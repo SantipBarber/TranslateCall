@@ -1,0 +1,30 @@
+/* TranslateCall: color por carpeta del vault (mismos colores que los iconos de Iconize) */
+.nav-folder-title[data-path="vault/00 Inicio"] { color: #E5484D; font-weight: 600; }
+.nav-folder-title[data-path="vault/00 Inicio"] + .nav-folder-children { border-left: 2px solid #E5484D55; margin-left: 6px; }
+.nav-folder-title[data-path="vault/01 Producto"] { color: #F76B15; font-weight: 600; }
+.nav-folder-title[data-path="vault/01 Producto"] + .nav-folder-children { border-left: 2px solid #F76B1555; margin-left: 6px; }
+.nav-folder-title[data-path="vault/02 Arquitectura"] { color: #FFB224; font-weight: 600; }
+.nav-folder-title[data-path="vault/02 Arquitectura"] + .nav-folder-children { border-left: 2px solid #FFB22455; margin-left: 6px; }
+.nav-folder-title[data-path="vault/03 Componentes"] { color: #A3B33F; font-weight: 600; }
+.nav-folder-title[data-path="vault/03 Componentes"] + .nav-folder-children { border-left: 2px solid #A3B33F55; margin-left: 6px; }
+.nav-folder-title[data-path="vault/04 Hitos"] { color: #30A46C; font-weight: 600; }
+.nav-folder-title[data-path="vault/04 Hitos"] + .nav-folder-children { border-left: 2px solid #30A46C55; margin-left: 6px; }
+.nav-folder-title[data-path="vault/05 Funcionalidades"] { color: #12A594; font-weight: 600; }
+.nav-folder-title[data-path="vault/05 Funcionalidades"] + .nav-folder-children { border-left: 2px solid #12A59455; margin-left: 6px; }
+.nav-folder-title[data-path="vault/06 Decisiones"] { color: #0090FF; font-weight: 600; }
+.nav-folder-title[data-path="vault/06 Decisiones"] + .nav-folder-children { border-left: 2px solid #0090FF55; margin-left: 6px; }
+.nav-folder-title[data-path="vault/07 Latencia y calidad"] { color: #3E63DD; font-weight: 600; }
+.nav-folder-title[data-path="vault/07 Latencia y calidad"] + .nav-folder-children { border-left: 2px solid #3E63DD55; margin-left: 6px; }
+.nav-folder-title[data-path="vault/08 Pendientes"] { color: #8E4EC6; font-weight: 600; }
+.nav-folder-title[data-path="vault/08 Pendientes"] + .nav-folder-children { border-left: 2px solid #8E4EC655; margin-left: 6px; }
+.nav-folder-title[data-path="vault/09 Investigación"] { color: #D6409F; font-weight: 600; }
+.nav-folder-title[data-path="vault/09 Investigación"] + .nav-folder-children { border-left: 2px solid #D6409F55; margin-left: 6px; }
+.nav-folder-title[data-path="vault/10 Forma de trabajo"] { color: #8D8D86; font-weight: 600; }
+.nav-folder-title[data-path="vault/10 Forma de trabajo"] + .nav-folder-children { border-left: 2px solid #8D8D8655; margin-left: 6px; }
+.nav-folder-title[data-path="vault/11 Hacia el producto"] { color: #E54666; font-weight: 600; }
+.nav-folder-title[data-path="vault/11 Hacia el producto"] + .nav-folder-children { border-left: 2px solid #E5466655; margin-left: 6px; }
+.nav-folder-title[data-path="vault/_adjuntos"] { color: #8D8D86; font-weight: 600; }
+.nav-folder-title[data-path="vault/_adjuntos"] + .nav-folder-children { border-left: 2px solid #8D8D8655; margin-left: 6px; }
+.nav-folder-title[data-path="vault"] { font-weight: 700; }
+/* Popovers de preview más legibles */
+.popover.hover-popover .markdown-preview-view { font-size: 0.95em; }

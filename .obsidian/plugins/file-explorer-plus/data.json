@@ -1,0 +1,94 @@
+{
+  "hideStrictPathFilters": true,
+  "pinFilters": {
+    "active": true,
+    "tags": [],
+    "frontMatter": [],
+    "paths": [
+      {
+        "name": "Vault primero",
+        "active": true,
+        "type": "DIRECTORIES",
+        "pattern": "vault",
+        "patternType": "STRICT"
+      }
+    ]
+  },
+  "hideFilters": {
+    "active": true,
+    "tags": [],
+    "frontMatter": [],
+    "paths": [
+      {
+        "name": "Ocultar TranslateCall",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "TranslateCall",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar TranslateCall.xcodeproj",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "TranslateCall.xcodeproj",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar TranslateCallTests",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "TranslateCallTests",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar build",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "build",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar tools",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "tools",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar scripts",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "scripts",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar bench",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "bench",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar design",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "design",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar LICENSE",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "LICENSE",
+        "patternType": "STRICT"
+      },
+      {
+        "name": "Ocultar justfile",
+        "active": true,
+        "type": "FILES_AND_DIRECTORIES",
+        "pattern": "justfile",
+        "patternType": "STRICT"
+      }
+    ]
+  }
+}

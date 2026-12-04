@@ -191,5 +191,8 @@ tools/bench/.venv/
 __pycache__/
 
 # Obsidian: estado local de la ventana
-vault/.obsidian/workspace.json
-vault/.obsidian/workspace-mobile.json
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/manifest.json
