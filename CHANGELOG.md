@@ -10,6 +10,7 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 - Setup assistant window (replaces the setup sheet): a sidebar with four steps (Permissions, Audio driver, Call app microphone, Test) that resumes on the same step after macOS asks to reopen the app (M9 UI first-run, `specs/m9-product/ui-first-run/`).
 - Test step that really checks the route: a microphone level meter, and a test phrase that is verified at BlackHole 2ch's input (it fails if nothing arrives or another app is already playing into BlackHole).
 - Translation rehearsal in the Test step when the language pair is ready: one sentence goes through the real outgoing session; it shows what you said and what the call app receives, and "Play" plays what reached BlackHole. The rehearsal is invisible to the rest of the app (no status panel, transcript kept, Start disabled meanwhile).
+- Obsidian vault (`vault/`): the project's knowledge base in Spanish — product, architecture, components, milestones, M9 features, decisions with their reasons, latency history, backlog, research, workflow, and the launch gap analysis with a draft v1.0 roadmap.
 
 ### Changed
 - BlackHole is matched exactly as "BlackHole 2ch" (name or UID); a BlackHole 16ch or aggregate device no longer counts as the audio driver.

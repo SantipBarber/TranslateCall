@@ -1,0 +1,84 @@
+filters:
+  and:
+    - file.hasProperty("status")
+properties:
+  note.type:
+    displayName: Tipo
+  note.status:
+    displayName: Estado
+  note.summary:
+    displayName: Qué aporta
+  note.tags:
+    displayName: Temas
+  note.fecha:
+    displayName: Fecha
+  note.pr:
+    displayName: PR
+  file.folder:
+    displayName: Carpeta
+views:
+  - type: table
+    name: Todo
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - summary
+  - type: table
+    name: Funcionalidades
+    filters:
+      and:
+        - type == "funcionalidad"
+    order:
+      - file.name
+      - status
+      - pr
+      - fecha
+      - summary
+  - type: table
+    name: Hitos
+    filters:
+      and:
+        - type == "hito"
+    order:
+      - file.name
+      - status
+      - fecha
+      - summary
+  - type: table
+    name: Decisiones
+    filters:
+      and:
+        - type == "decisión"
+    order:
+      - file.name
+      - fecha
+      - status
+      - summary
+  - type: table
+    name: Pendiente o en espera
+    filters:
+      or:
+        - status == "pendiente"
+        - status == "en espera"
+        - status == "borrador"
+        - type == "pendiente"
+    order:
+      - file.name
+      - type
+      - status
+      - summary
+  - type: table
+    name: Componentes
+    filters:
+      and:
+        - type == "componente"
+    order:
+      - file.name
+      - etapa
+      - status
+      - licencia
+      - summary
