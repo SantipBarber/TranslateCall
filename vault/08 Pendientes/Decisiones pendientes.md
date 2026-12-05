@@ -17,6 +17,6 @@ Volver a [[Mapa del proyecto]] · Tomadas: [[Decisiones]]
 | 3 | Edge TTS (A27, 403) | Arreglar / retirar | Retirar de v1.0 (simplifica privacidad); reevaluar nube después | 2026-10-17 |
 | 4 | Grabaciones del usuario (fine-tuning y Q3) | Grabar ~20 min en ráfagas / aparcar | Aparcar fine-tuning hasta después de la beta; Q3 solo necesita unas pocas frases | 2026-11-08 |
 | 5 | Permisos para Peekaboo (capa 2 de escenarios) | Dar grabación de pantalla + accesibilidad / no | Sí, si se quiere E2E de UI automática antes de la beta | 2026-11-04 |
-| 6 | **Modelo de negocio y licencia** | Gratis y abierta (MIT) / freemium / pago único / B2B | **Decidir antes de distribuir**: condiciona firma, web, licencias de modelos | — |
+| 6 | **Modelo de negocio y licencia** | Gratis y abierta (MIT) / freemium / pago único / B2B | Aplazada hasta después de la prueba de realidad ([[Primer usuario real - tú y tu entorno]]); decidir antes de la beta | — |
 | 7 | **Canal de distribución** | DMG notarizado + Sparkle / Homebrew cask / Mac App Store (incompatible con sin-sandbox) | DMG notarizado + Sparkle | — |
 | 8 | Informes de investigación sin versionar | Moverlos a `docs/research/` / dejarlos locales | Moverlos (están resumidos en [[Informe de latencia]]) | 2026-10-17 |
