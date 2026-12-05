@@ -1,13 +1,13 @@
 import Darwin
 import Foundation
 
-/// Memory of this process, in MB (REQ-MD-01).
+/// Memory of this process, in MB (REQ-MD-03).
 nonisolated struct MemorySample: Sendable, Equatable {
     let footprintMB: Int
     let peakMB: Int
 }
 
-/// Static facts about the Mac (REQ-MD-03).
+/// Static facts about the Mac (REQ-MD-01).
 nonisolated struct MachineInfo: Sendable, Equatable {
     let model: String
     let chip: String

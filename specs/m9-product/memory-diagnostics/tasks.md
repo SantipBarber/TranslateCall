@@ -185,5 +185,5 @@ The bodies drive the clock with `clock.advance(by:)` and wait for the sampler wi
   1. One call with the basic profile.
   2. One call with Kokoro.
   3. One call with the voice clone.
-  4. After each call, Settings › Advanced › "Export logs…".
+  4. After each call, Settings › Advanced › "Export logs…" BEFORE quitting the app (`LogExporter` reads only the current process). If the app was killed (crash or jetsam) or relaunched, use `log show --last 2h --predicate 'subsystem == "com.spbarber.TranslateCall" AND category == "Memory"'` instead.
   5. The `Memory` lines appear with machine, engines, samples and summary.

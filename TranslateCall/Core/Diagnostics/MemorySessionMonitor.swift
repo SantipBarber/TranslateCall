@@ -78,7 +78,8 @@ final class MemorySessionMonitor: MemorySessionMonitoring {
         task = Task { [weak self] in
             while !Task.isCancelled {
                 do { try await clock.sleep(for: interval) } catch { return }
-                self?.tick()
+                guard let self, !Task.isCancelled else { return }
+                self.tick()
             }
         }
 
@@ -94,18 +95,23 @@ final class MemorySessionMonitor: MemorySessionMonitoring {
 
     func stop() {
         guard isRunning else { return }
-        isRunning = false
         task?.cancel()
         task = nil
         pressureSource?.cancel()
         pressureSource = nil
+
+        // One last reading so a spike between samples shows and a short session has a sample.
+        let final = sample()
+        if let final { footprints.append(final.footprintMB) }
+        isRunning = false
 
         let total = (elapsed?() ?? .zero).components.seconds
         let summary = MemorySummary.make(footprints: footprints)
         let peak = summary.peakMB.map { "\($0) MB" } ?? "n/a"
         let median = summary.medianMB.map { "\($0) MB" } ?? "n/a"
         let duration = "\(total / 60)m\(total % 60)s"
-        log("Memory summary \(duration) · peak \(peak) · median \(median) · \(summary.samples) samples")
+        let processPeak = final.map { " · process peak \($0.peakMB) MB" } ?? ""
+        log("Memory summary \(duration) · peak \(peak) · median \(median) · \(summary.samples) samples\(processPeak)")
         footprints = []
         elapsed = nil
     }

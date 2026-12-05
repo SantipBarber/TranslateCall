@@ -217,7 +217,14 @@ extension AudioCoordinator {
     /// REQ-MD-02, 06: only type names and locale identifiers, never transcript text.
     func logEngine(_ direction: String, _ kind: String, _ service: Any, locale: String? = nil) {
         let suffix = locale.map { "(\($0))" } ?? ""
-        MemorySessionMonitor.osLog("Engines \(direction) \(kind) \(String(describing: type(of: service)))\(suffix)")
+        MemorySessionMonitor.osLog("Engines \(direction) \(kind) \(Self.engineDescription(service))\(suffix)")
+    }
+
+    /// The TTS factories both return the `TTSPlaybackService` wrapper, so name the engines inside it.
+    nonisolated static func engineDescription(_ service: Any) -> String {
+        guard let playback = service as? TTSPlaybackService else { return String(describing: type(of: service)) }
+        let fallback = playback.fallbackEngine.map { ", fallback \($0.rawValue)" } ?? ""
+        return "TTSPlaybackService[\(playback.primaryEngine.rawValue)\(fallback)]"
     }
 
     func logIncomingEngines(_ vad: Any, _ stt: Any, _ tts: Any, _ sttLocale: Locale, _ ttsLocale: Locale) {

@@ -76,3 +76,25 @@ struct AudioCoordinatorMemoryTests {
         #expect(!monitor.isRunning)
     }
 }
+
+@Suite("Engine description for the Memory log (REQ-MD-02)") @MainActor
+struct EngineDescriptionTests {
+    private struct PlainService {}
+
+    @Test func playbackServiceNamesItsEngines() {
+        let service = TTSPlaybackService(primary: FakeSynthesizer(engine: .voiceClone),
+                                         fallback: FakeSynthesizer(engine: .avSpeech),
+                                         output: FakeOutput())
+        let text = AudioCoordinator.engineDescription(service)
+        #expect(text == "TTSPlaybackService[voiceClone, fallback avSpeech]")
+    }
+
+    @Test func playbackServiceWithoutFallbackOmitsIt() {
+        let service = TTSPlaybackService(primary: FakeSynthesizer(engine: .kokoro), output: FakeOutput())
+        #expect(AudioCoordinator.engineDescription(service) == "TTSPlaybackService[kokoro]")
+    }
+
+    @Test func otherServicesUseTheirTypeName() {
+        #expect(AudioCoordinator.engineDescription(PlainService()) == "PlainService")
+    }
+}

@@ -22,10 +22,10 @@ import Testing
     }
 
     /// Waits for the sampler to sleep, advances one interval and waits for the line count to grow.
-    private func tick(_ clock: TestClock, _ sink: Sink, expecting count: Int) async {
-        _ = await waitUntil { clock.sleeperCount == 1 }
+    private func tick(_ clock: TestClock, _ sink: Sink, expecting count: Int) async throws {
+        try #require(await waitUntil { clock.sleeperCount == 1 })
         clock.advance(by: .seconds(5))
-        _ = await waitUntil { sink.lines.count >= count }
+        try #require(await waitUntil { sink.lines.count >= count })
     }
 
     private func sample(_ footprint: Int, _ peak: Int) -> MemorySample {
@@ -38,15 +38,15 @@ import Testing
         #expect(MemorySummary.make(footprints: []) == .init(samples: 0, peakMB: nil, medianMB: nil))
     }
 
-    @Test func logsMachineThenSamplesEveryInterval() async {
+    @Test func logsMachineThenSamplesEveryInterval() async throws {
         let clock = TestClock(), sink = Sink()
         let monitor = makeMonitor(clock: clock, sink: sink, script: [sample(120, 150), sample(130, 150)])
         monitor.start()
         #expect(sink.lines.first == "Machine Mac16,10 · Apple M4 · 8 GB RAM · macOS 27.2")
-        await tick(clock, sink, expecting: 2)
-        await tick(clock, sink, expecting: 3)
+        try await tick(clock, sink, expecting: 2)
+        try await tick(clock, sink, expecting: 3)
         monitor.stop()
-        #expect(sink.lines.count == 4)
+        try #require(sink.lines.count == 4)
         #expect(sink.lines[1].hasPrefix("Memory footprint 120 MB · peak 150 MB"))
         #expect(sink.lines[1].contains("not counted"))
         #expect(sink.lines[2].hasPrefix("Memory footprint 130 MB · peak 150 MB"))
@@ -61,16 +61,16 @@ import Testing
         monitor.stop()
     }
 
-    @Test func stopLogsOneSummaryAndIsIdempotent() async {
+    @Test func stopLogsOneSummaryAndIsIdempotent() async throws {
         let clock = TestClock(), sink = Sink()
         let monitor = makeMonitor(clock: clock, sink: sink, script: [sample(100, 100), sample(300, 300)])
         monitor.start()
-        await tick(clock, sink, expecting: 2)
-        await tick(clock, sink, expecting: 3)
+        try await tick(clock, sink, expecting: 2)
+        try await tick(clock, sink, expecting: 3)
         monitor.stop()
         monitor.stop()
         let summaries = sink.lines.filter { $0.hasPrefix("Memory summary") }
-        #expect(summaries.count == 1)
+        try #require(summaries.count == 1)
         #expect(summaries[0].contains("peak 300 MB"))
         #expect(summaries[0].contains("2 samples"))
         #expect(summaries[0].hasPrefix("Memory summary 0m10s"))
@@ -90,17 +90,41 @@ import Testing
         #expect(summary.hasPrefix("Memory summary"))
         #expect(summary.contains("0 samples"))
         #expect(summary.contains("n/a"))
+        #expect(!summary.contains("process peak"))
     }
 
-    @Test func failedProbeTicksAreSkipped() async {
+    @Test func stopTakesAFinalSampleAndReportsProcessPeak() async throws {
+        let clock = TestClock(), sink = Sink()
+        let monitor = makeMonitor(clock: clock, sink: sink, script: [sample(100, 100), sample(250, 900)])
+        monitor.start()
+        try await tick(clock, sink, expecting: 2)
+        monitor.stop()
+        let summary = try #require(sink.lines.last)
+        #expect(summary.contains("2 samples"))
+        #expect(summary.contains("peak 250 MB"))
+        #expect(summary.hasSuffix("process peak 900 MB"))
+        #expect(sink.lines.filter { $0.hasPrefix("Memory footprint") }.count == 1)
+    }
+
+    @Test func shortSessionGetsOneSampleFromStop() {
+        let sink = Sink()
+        let monitor = makeMonitor(clock: TestClock(), sink: sink, script: [sample(180, 200)])
+        monitor.start()
+        monitor.stop()
+        let summary = sink.lines.last ?? ""
+        #expect(summary.contains("1 samples"))
+        #expect(summary.contains("process peak 200 MB"))
+    }
+
+    @Test func failedProbeTicksAreSkipped() async throws {
         let clock = TestClock(), sink = Sink()
         let monitor = makeMonitor(clock: clock, sink: sink, script: [nil, sample(200, 220)])
         monitor.start()
         // First tick: the probe fails, nothing is logged. Second tick: one footprint line.
-        _ = await waitUntil { clock.sleeperCount == 1 }
+        try #require(await waitUntil { clock.sleeperCount == 1 })
         clock.advance(by: .seconds(5))
-        _ = await waitUntil { clock.sleeperCount == 1 && clock.pendingDeadlines.first == .seconds(10) }
-        await tick(clock, sink, expecting: 2)
+        try #require(await waitUntil { clock.sleeperCount == 1 && clock.pendingDeadlines.first == .seconds(10) })
+        try await tick(clock, sink, expecting: 2)
         monitor.stop()
         #expect(sink.lines.filter { $0.hasPrefix("Memory footprint") }.count == 1)
         #expect(sink.lines.last?.contains("1 samples") == true)
