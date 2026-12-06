@@ -12,12 +12,14 @@ private actor FakeDownloader: PackageDownloading {
     private(set) var calls = 0
     private(set) var directories: [URL] = []
     private let error: Error?
+    private var failures: Int
     private let gated: Bool
     private var gate: CheckedContinuation<Void, Never>?
     private var released = false
 
-    init(error: Error? = nil, gated: Bool = false) {
+    init(error: Error? = nil, failures: Int = .max, gated: Bool = false) {
         self.error = error
+        self.failures = failures
         self.gated = gated
     }
 
@@ -27,7 +29,10 @@ private actor FakeDownloader: PackageDownloading {
         if gated, !released {
             await withCheckedContinuation { gate = $0 }
         }
-        if let error { throw error }
+        if let error, failures > 0 {
+            failures -= 1
+            throw error
+        }
         let file = directory.appendingPathComponent("BlackHole.pkg")
         try Data("pkg".utf8).write(to: file)
         return file
@@ -146,6 +151,7 @@ struct BlackHoleInstallerTests {
         #expect(await waitUntil { await downloader.calls == 1 })
         await sut.install()
         #expect(await downloader.calls == 1)
+        #expect(sut.phase == .downloading)
         await downloader.release()
         await first.value
         #expect(await downloader.calls == 1)
@@ -154,12 +160,21 @@ struct BlackHoleInstallerTests {
     }
 
     @Test func installFromFailedStartsAgain() async {
-        let downloader = FakeDownloader(error: URLError(.timedOut))
-        let sut = make(downloader: downloader)
+        let downloader = FakeDownloader(error: URLError(.timedOut), failures: 1)
+        var installed = 0
+        let sut = make(downloader: downloader, onInstalled: { installed += 1 })
         await sut.install()
         guard case .failed = sut.phase else { Issue.record("expected failed"); return }
         await sut.install()
         #expect(await downloader.calls == 2)
-        #expect(await downloader.directories.count == 2)
+        #expect(sut.phase == .idle)
+        #expect(installed == 1)
+        #expect(runDirectories().isEmpty)
+    }
+
+    @Test func downloadCancellationReturnsToIdle() async {
+        let sut = make(downloader: FakeDownloader(error: URLError(.cancelled)))
+        await sut.install()
+        #expect(sut.phase == .idle)
     }
 }

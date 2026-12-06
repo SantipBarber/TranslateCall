@@ -57,48 +57,58 @@ final class BlackHoleInstaller: ObservableObject {
 
         let release = await resolver.resolve()
         let source = release.source == .api ? "api" : "pinned"
-        let version = release.version
-        logger.notice(
-            "BlackHole install: resolved version \(version, privacy: .public) (source \(source, privacy: .public))")
+        let tag = "version \(release.version) (source \(source))"
+        logger.notice("BlackHole install: resolved \(tag, privacy: .public)")
 
         let file: URL
         do {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            logger.notice("BlackHole install: downloading \(version, privacy: .public) (\(source, privacy: .public))")
+            logger.notice("BlackHole install: downloading \(tag, privacy: .public)")
             file = try await downloader.download(release.url, to: directory)
         } catch {
-            let reason = error.localizedDescription
-            logger.error("BlackHole install: download failed (\(reason, privacy: .public))")
-            phase = .failed("Couldn't download BlackHole. Check your internet connection.")
+            if error is CancellationError || (error as? URLError)?.code == .cancelled {
+                logger.notice("BlackHole install: download cancelled, \(tag, privacy: .public)")
+                phase = .idle
+            } else {
+                fail("download", tag, error, "Couldn't download BlackHole. Check your internet connection.")
+            }
             return
         }
 
         phase = .verifying
-        logger.notice("BlackHole install: verifying \(version, privacy: .public) (\(source, privacy: .public))")
+        logger.notice("BlackHole install: verifying \(tag, privacy: .public)")
         do {
             try await verifier.verify(file, sha256: release.sha256)
         } catch {
-            logger.error("BlackHole install: verification failed (\(String(describing: error), privacy: .public))")
-            phase = .failed("The downloaded installer didn't pass the security check, so it wasn't installed.")
+            fail("verification", tag, error,
+                 "The downloaded installer didn't pass the security check, so it wasn't installed.")
             return
         }
 
         phase = .installing
-        logger.notice("BlackHole install: installing \(version, privacy: .public) (\(source, privacy: .public))")
+        logger.notice("BlackHole install: installing \(tag, privacy: .public)")
         do {
             try await installer.install(file)
         } catch InstallError.cancelled {
-            logger.notice("BlackHole install: cancelled by the user")
+            logger.notice("BlackHole install: cancelled by the user, \(tag, privacy: .public)")
             phase = .idle
             return
         } catch {
-            logger.error("BlackHole install: installer failed (\(String(describing: error), privacy: .public))")
-            phase = .failed("The installer didn't finish.")
+            fail("installer", tag, error, "The installer didn't finish.")
             return
         }
 
-        logger.notice("BlackHole install: installed \(version, privacy: .public) (\(source, privacy: .public))")
+        logger.notice("BlackHole install: installed \(tag, privacy: .public)")
         phase = .idle
         onInstalled()
+    }
+
+    /// Logs the raw error (never shown in the UI) and moves to `failed` with the user-facing reason.
+    private func fail(_ stage: String, _ tag: String, _ error: Error, _ reason: String) {
+        let detail = String(describing: error)
+        logger.error("""
+            BlackHole install: \(stage, privacy: .public) failed, \(tag, privacy: .public): \(detail, privacy: .public)
+            """)
+        phase = .failed(reason)
     }
 }
