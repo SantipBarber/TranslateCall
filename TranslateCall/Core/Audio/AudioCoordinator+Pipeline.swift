@@ -29,6 +29,7 @@ extension AudioCoordinator {
             try await vad.activate(stream: vadInput)
             observeVADState(vad)
             logger.info("Outgoing: VAD activated")
+            logEngine("outgoing", "VAD", vad)
         } catch {
             errorAlert = makeAlertItem(for: error)
             logger.warning("Outgoing: VAD failed — \(error.localizedDescription)")
@@ -44,6 +45,7 @@ extension AudioCoordinator {
             try await stt.activate(stream: vad.speechSegments)
             observeOutgoingTranscriptions(stt)
             logger.info("Outgoing: STT activated for \(sourceLocale.identifier)")
+            logEngine("outgoing", "STT", stt, locale: sourceLocale.identifier)
         } catch {
             errorAlert = makeAlertItem(for: error)
             logger.warning("Outgoing: STT failed — \(error.localizedDescription)")
@@ -63,6 +65,7 @@ extension AudioCoordinator {
             }, into: &outgoingTasks)
             observeTTSEvents(tts, language: languagePairManager.targetLanguage, into: &outgoingTasks)
             logger.info("Outgoing: TTS activated")
+            logEngine("outgoing", "TTS", tts, locale: targetLocaleForTTS.identifier)
         } catch {
             errorAlert = makeAlertItem(for: error)
             logger.warning("Outgoing: TTS failed — \(error.localizedDescription)")
@@ -128,6 +131,7 @@ extension AudioCoordinator {
                 self?.isIncomingSpeaking = speaking
             }, into: &incomingTasks)
             observeTTSEvents(tts, language: languagePairManager.sourceLanguage, into: &incomingTasks)
+            logIncomingEngines(vad, stt, tts, targetLocale, sourceLocaleForTTS)
 
             if let reason = pendingStopReason {
                 await abandonIncomingActivation()
@@ -209,6 +213,34 @@ extension AudioCoordinator {
     }
 
     // MARK: - Observation helpers
+
+    /// REQ-MD-02, 06: only type names and locale identifiers, never transcript text.
+    func logEngine(_ direction: String, _ kind: String, _ service: Any, locale: String? = nil) {
+        let suffix = locale.map { "(\($0))" } ?? ""
+        MemorySessionMonitor.osLog("Engines \(direction) \(kind) \(Self.engineDescription(service))\(suffix)")
+    }
+
+    /// The TTS factories both return the `TTSPlaybackService` wrapper, so name the engines inside it.
+    nonisolated static func engineDescription(_ service: Any) -> String {
+        guard let playback = service as? TTSPlaybackService else { return String(describing: type(of: service)) }
+        let fallback = playback.fallbackEngine.map { ", fallback \($0.rawValue)" } ?? ""
+        return "TTSPlaybackService[\(playback.primaryEngine.rawValue)\(fallback)]"
+    }
+
+    func logIncomingEngines(_ vad: Any, _ stt: Any, _ tts: Any, _ sttLocale: Locale, _ ttsLocale: Locale) {
+        logEngine("incoming", "VAD", vad)
+        logEngine("incoming", "STT", stt, locale: sttLocale.identifier)
+        logEngine("incoming", "TTS", tts, locale: ttsLocale.identifier)
+    }
+
+    /// Session is active: start sampling and log the translation engine of each direction.
+    func startMemoryDiagnostics() {
+        memoryMonitor.start()
+        let (source, target) = (languagePairManager.sourceLanguage, languagePairManager.targetLanguage)
+        let (sourceID, targetID) = (source.minimalIdentifier, target.minimalIdentifier)
+        logEngine("outgoing", "Translation", outgoingTranslationService, locale: "\(sourceID)>\(targetID)")
+        logEngine("incoming", "Translation", incomingTranslationService, locale: "\(targetID)>\(sourceID)")
+    }
 
     private func observeVADState(_ vad: some VADService) {
         outgoingTasks.append(Task { [weak self] in

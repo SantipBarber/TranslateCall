@@ -7,6 +7,7 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 ## [Unreleased]
 
 ### Added
+- Memory diagnostics: during a session the app logs, under "Memory" in Export logs…, the machine (model, chip, RAM, macOS), the engines of each direction, its memory every 5 s, memory-pressure events and a peak/median summary at the end — to size the profile for 8 GB Macs (`specs/m9-product/memory-diagnostics/`).
 - Setup assistant window (replaces the setup sheet): a sidebar with four steps (Permissions, Audio driver, Call app microphone, Test) that resumes on the same step after macOS asks to reopen the app (M9 UI first-run, `specs/m9-product/ui-first-run/`).
 - Test step that really checks the route: a microphone level meter, and a test phrase that is verified at BlackHole 2ch's input (it fails if nothing arrives or another app is already playing into BlackHole).
 - Translation rehearsal in the Test step when the language pair is ready: one sentence goes through the real outgoing session; it shows what you said and what the call app receives, and "Play" plays what reached BlackHole. The rehearsal is invisible to the rest of the app (no status panel, transcript kept, Start disabled meanwhile).
