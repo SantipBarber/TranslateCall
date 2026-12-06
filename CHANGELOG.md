@@ -6,8 +6,14 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 
 ## [Unreleased]
 
-### Fixed
-- Tests: the memory-diagnostics OSLogStore round trip runs off the main actor; its ~10 s query was stalling other main-actor suites and making timing tests flaky (VADProvider, VoiceProfileManagerRecording).
+### Changed
+- `just release` builds a DMG signed with Developer ID and notarized (app and DMG), named after `MARKETING_VERSION`; the script checks the certificate and the notarytool profile first and no longer hides archive failures. The project-level team is now the same as the app's (8H8Q5Q22R6).
+
+## [0.11.0] — 2026-12-06 — M9 Product: setup assistant, memory diagnostics
+
+### Known issues and open decisions
+- Not yet validated on an 8 GB Mac: the voice-clone profile (best) used a median 4.9 GB and a 5.7 GB peak in the bench on 24 GB; the profile for 8 GB Macs is decided after the first measured calls (vault: «Perfil para Macs de 8 GB»).
+- The setup assistant's manual checklist (M1–M13) has not been run yet.
 
 ### Added
 - Memory diagnostics: during a session the app logs, under "Memory" in Export logs…, the machine (model, chip, RAM, macOS), the engines of each direction, its memory every 5 s, memory-pressure events and a peak/median summary at the end — to size the profile for 8 GB Macs (`specs/m9-product/memory-diagnostics/`).
@@ -22,6 +28,7 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 ### Fixed
 - Setup rehearsal: a microphone or device alert raised during the rehearsal no longer opens the main window afterwards (UI-F2).
 - Setup Test step: the route check no longer waits forever when BlackHole delivers no audio while silent; the 300 ms quiet baseline is timed, then the phrase plays and the check passes or fails within 3 s.
+- Tests: the memory-diagnostics OSLogStore round trip runs off the main actor; its ~10 s query was stalling other main-actor suites and making timing tests flaky (VADProvider, VoiceProfileManagerRecording).
 - Setup Test step: the BlackHole listener now lets the audio-unit device switch settle before starting, so it reliably receives the phrase instead of intermittently getting no samples.
 
 ### Removed

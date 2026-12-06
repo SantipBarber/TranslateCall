@@ -101,6 +101,10 @@ test-only +suites:
 fixtures:
     tools/scripts/fixtures.sh
 
+# Signed + notarized DMG in build/release (Developer ID; see scripts/build-release.sh)
+release:
+    scripts/build-release.sh
+
 # Full PR gate: build → check → test → test-integration → bench → status on SHA → push → PR
 pr:
     tools/scripts/pr.sh
