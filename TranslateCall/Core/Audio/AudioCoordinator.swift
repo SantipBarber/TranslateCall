@@ -13,6 +13,7 @@ nonisolated private let logger = Logger(subsystem: "com.spbarber.TranslateCall",
 ///
 /// Pipeline setup, observation, translation & error helpers are in AudioCoordinator+Pipeline.swift.
 @MainActor
+// swiftlint:disable:next type_body_length
 final class AudioCoordinator: ObservableObject {
 
     // MARK: - Outgoing pipeline state
@@ -193,6 +194,8 @@ final class AudioCoordinator: ObservableObject {
     var outgoingCommitter: TurnCommitter?
     var incomingCommitter: TurnCommitter?
 
+    let memoryMonitor: any MemorySessionMonitoring   // memory diagnostics (REQ-MD)
+
     // MARK: - Observation tasks
 
     var outgoingTasks: [Task<Void, Never>] = []
@@ -216,7 +219,8 @@ final class AudioCoordinator: ObservableObject {
         echoGateClock: any Clock<Duration> = ContinuousClock(),
         noticeClock: any Clock<Duration> = ContinuousClock(),
         ttsNoticeDuration: Duration = .seconds(5),
-        isTranslationPairInstalled: @escaping (Locale.Language, Locale.Language) async -> Bool = { _, _ in true }
+        isTranslationPairInstalled: @escaping (Locale.Language, Locale.Language) async -> Bool = { _, _ in true },
+        memoryMonitor: any MemorySessionMonitoring = MemorySessionMonitor()
     ) {
         self.audioCapture = audioCapture
         self.systemCapture = systemCapture
@@ -234,6 +238,7 @@ final class AudioCoordinator: ObservableObject {
         self.noticeClock = noticeClock
         self.ttsNoticeDuration = ttsNoticeDuration
         self.isTranslationPairInstalled = isTranslationPairInstalled
+        self.memoryMonitor = memoryMonitor
     }
 
     // MARK: - Public actions
@@ -293,6 +298,7 @@ final class AudioCoordinator: ObservableObject {
 
         isOutgoingActive = true
         sessionStartedAt = .now
+        startMemoryDiagnostics()
         subscribeToIncomingEvents()
         let activation = Task { await self.activateIncoming() }
         incomingActivationTask = activation
@@ -332,6 +338,7 @@ final class AudioCoordinator: ObservableObject {
         ttsNotice = nil
         if !isStarting { finishRehearsalIfNeeded() }   // a superseded start() ends the rehearsal itself
 
+        memoryMonitor.stop()   // idempotent; every session end goes through stop()
         logger.info("AudioCoordinator stopped")
     }
 
@@ -398,3 +405,4 @@ final class AudioCoordinator: ObservableObject {
     }
 
 }
+// swiftlint:disable:this file_length
