@@ -3,7 +3,7 @@ type: pendiente
 status: vigente
 tags: [backlog, m9]
 summary: El backlog de M9 (specs/m9-product/backlog.md) agrupado por tema y prioridad para producto; 23 abiertos, 9 cerrados.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Backlog M9
@@ -22,6 +22,19 @@ Prioridad para producto (mía, a validar): **P1** bloquea una beta, **P2** pulid
 | QS-2 | Detector semántico de fin de turno | P3 |
 | QS-4 | Streaming en la vista previa de voz | P3 |
 | A30 | `isSpeaking` tardío desde macOS 27.2 | P3 |
+
+## Memoria y Macs de 8 GB (2026-12-06)
+Ver [[Perfil para Macs de 8 GB]] y [[Memoria por perfil]].
+
+| Id | Qué | P |
+|---|---|---|
+| MEM-1 | Medir en el MacBook de Nerea (8 GB): básico, Kokoro y voz clonada, 10 min cada uno, con [[memory-diagnostics]] | **P1** |
+| MEM-2 | Experimento: límite de caché de MLX y Apple Speech en vez de Parakeet; medir cuánto baja el perfil mejor | **P1** |
+| MEM-3 | Elegir el perfil por RAM física (siguiente PR, con las cifras de MEM-1/2) | **P1** |
+| MEM-4 | Optimizar Apple Speech como STT por defecto en 8 GB | P2 |
+| MEM-5 | Entrenar o afinar la voz fuera del Mac (Colab o similar) con frases de ejemplo | P3 |
+| MEM-6 | Verificar la Call Translation API de Apple (idiomas, macOS, audio propio) | P2 |
+| REL-1 | Quitar el Team ID antiguo `8A6PXCGB7U` del proyecto; actualizar `build-release.sh` a v0.11.0 | **P1** |
 
 ## Interfaz
 | Id | Qué | P |

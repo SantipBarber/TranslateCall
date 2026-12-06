@@ -4,7 +4,7 @@ status: vigente
 fecha: 2026-12-05
 tags: [producto, lanzamiento, roadmap]
 summary: El primer uso real fuera del desarrollo será el del propio usuario y 2–3 personas cercanas, en sus Macs, en 2–4 semanas; la distribución formal y el negocio esperan a ver los resultados.
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Primer usuario real: tú y tu entorno
@@ -39,3 +39,9 @@ Aún no se sabe si la app aguanta una llamada de 60 minutos ni cómo va en otro 
 
 - **Instalación:** el usuario ya tiene cuenta de Apple Developer y creará el certificado Developer ID Application desde Xcode. Se distribuirá un build firmado y notarizado con `scripts/build-release.sh`, y ese mismo flujo servirá para la beta.
 - **Hardware:** al menos un tester tiene un Mac de 8 GB. La app no controla la RAM: el catálogo pone la voz clonada (Qwen3-TTS) por defecto y no hay ninguna medición de memoria en Swift. Antes de instalar hay que **medir el pico de memoria** por perfil y **decidir el perfil para 8 GB** (probablemente Kokoro/AVSpeech, sin voz clonada).
+
+## Avance (2026-12-06)
+
+- Certificado Developer ID y perfil de notarización listos (2026-12-05). Ver [[Distribución y lanzamiento]].
+- Memoria medida en el bench y diagnóstico en la app ([[memory-diagnostics]], PR #32). Decisión: [[Perfil para Macs de 8 GB]].
+- Prueba en el MacBook de Nerea (8 GB): domingo 2026-12-06.

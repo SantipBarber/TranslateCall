@@ -3,7 +3,7 @@ type: plan
 status: borrador
 tags: [lanzamiento, producto, gap-analysis]
 summary: Lo que separa la v0.10 (funciona en el Mac del desarrollador) de un producto que otra persona instala y usa en sus llamadas; por áreas y con gravedad.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Brechas para el lanzamiento
@@ -26,8 +26,8 @@ Gravedad: 🔴 bloquea que otra persona lo use · 🟠 bloquea un lanzamiento p�
 ## 2. Distribución
 | Brecha | Gravedad |
 |---|---|
-| Sin certificado **Developer ID** verificado; `build-release.sh` desactualizado (VERSION 0.5.0, dos Team ID en el proyecto) | 🔴 |
-| Sin notarización probada, sin DMG publicado | 🔴 |
+| Certificado **Developer ID** ✅ (2026-12-05); `build-release.sh` desactualizado (VERSION 0.5.0, dos Team ID en el proyecto) | 🟠 |
+| Perfil de notarización listo; notarización de la app sin probar, sin DMG publicado | 🔴 |
 | Sin **actualizaciones** automáticas (Sparkle o similar) | 🟠 |
 | Mac App Store descartada de hecho (sin sandbox) → web propia | 🟠 |
 | Descargas de modelos de ~3–4 GB: experiencia de primera vez, espacio, sin progreso real (UI-S2) | 🟠 |

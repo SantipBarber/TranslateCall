@@ -3,7 +3,7 @@ type: pendiente
 status: vigente
 tags: [checklist, pruebas-manuales]
 summary: Pruebas manuales que nunca se ejecutaron o quedaron a medias, ordenadas por importancia.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Checklists manuales pendientes
@@ -12,6 +12,7 @@ Volver a [[Backlog M9]] · Método: [[Flujo de desarrollo]]
 
 | Feature | Checklist | Estado | Importancia |
 |---|---|---|---|
+| [[memory-diagnostics]] | Llamadas de 10 min (básico, Kokoro, voz clonada) en el MacBook de 8 GB de Nerea, exportando logs antes de cerrar | **Prevista 2026-12-06** | **Alta**: decide el perfil para 8 GB |
 | [[ui-first-run]] | M1–M13 (`specs/m9-product/ui-first-run/tasks.md`, al final) | **Sin ejecutar** (el usuario iba a hacerlo tras 2026-11-18) | **Alta**: es lo primero que verá un usuario nuevo. Empezar por M5–M8 |
 | [[qwen-streaming]] | Task 18: llamada real, ambos sentidos, voz clonada fluida, parada a media frase | Sustituida en parte por escenarios; **la llamada real nunca se hizo** | **Alta** |
 | [[benchmark-harness]] | M1 grabar hojas de frases (vacilaciones, pausas, alemán), M3 revisar traducciones de referencia | Sin confirmar | Media |

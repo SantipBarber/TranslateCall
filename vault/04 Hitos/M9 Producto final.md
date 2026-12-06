@@ -4,7 +4,7 @@ status: en curso
 fecha: 2026-10-17
 tags: [hito, m9, producto]
 summary: «Vamos ya a por el producto final» — latencia de conversación con voz clonada y UI rediseñada; motor hecho, producto por empezar.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # M9 Producto final
@@ -26,6 +26,7 @@ Volver a [[Hitos]] · Anterior: [[M8.5 Estabilización]] · Specs: `specs/m9-pro
 | Carreras de pausa y sesión | Calidad | #21, #22 | ✅ |
 | [[clause-split]] | Latencia | #23, #24 | ✅ |
 | [[ui-first-run]] | UI | #29, #30 | ✅ (checklist pendiente) |
+| [[memory-diagnostics]] | Producto | #32 | ✅ (prueba en 8 GB pendiente) |
 | [[ui-voice-clone]] | UI | — | ⏳ sin spec |
 
 Versiones: **v0.9.0** (2026-11-12) y **v0.10.0** (2026-11-15).

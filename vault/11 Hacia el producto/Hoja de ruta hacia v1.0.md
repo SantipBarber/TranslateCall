@@ -3,7 +3,7 @@ type: plan
 status: en curso
 tags: [roadmap, v1.0, plan]
 summary: Fases desde la v0.10 actual hasta una v1.0 pública, con criterio de salida en cada fase.
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Hoja de ruta hacia v1.0
@@ -22,3 +22,8 @@ Volver a [[Mapa del proyecto]] · Por qué: [[Brechas para el lanzamiento]] · P
 | **5. v1.0** | Lanzamiento | Web, modelo de negocio aplicado, alemán medido, pulido UI | Publicación |
 
 **Aparcado conscientemente** hasta después de la beta: fine-tuning de voz, fin de turno semántico, Qwen 1.7B, traductor propio, iOS.
+
+## Avance 2026-12-06 (fase 0)
+- ✅ Developer ID y perfil de notarización.
+- ✅ Memoria medida en el bench y diagnóstico en la app ([[memory-diagnostics]]).
+- ⏳ Prueba en el MacBook de 8 GB de Nerea; perfil para 8 GB ([[Perfil para Macs de 8 GB]]); v0.11.0 notarizada; checklist M1–M13.

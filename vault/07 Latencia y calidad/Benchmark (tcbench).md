@@ -3,7 +3,7 @@ type: herramienta
 status: vigente
 tags: [bench, latencia, calidad, tcbench]
 summary: Cómo funciona el bench de punta a punta — datos, perfiles, ejecución, métricas, umbrales y referencia — y cómo usarlo sin falsear cifras.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Benchmark (tcbench)
@@ -35,3 +35,5 @@ Volver a [[Mapa del proyecto]] · Feature que lo creó: [[benchmark-harness]] ·
 
 ## Huecos
 QS-6 (sin referencia Best), alemán sin datos, grabaciones propias del usuario (vacilaciones, códec de llamada) sin ingerir, latencia de llamadas reales (códec, red) no medida.
+
+Memoria: [[Memoria por perfil]].

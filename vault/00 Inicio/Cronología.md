@@ -3,7 +3,7 @@ type: índice
 status: vigente
 tags: [cronología, versiones, historia]
 summary: Línea de tiempo del proyecto, de los PoC de enero de 2026 a la v0.10.0 y el asistente de noviembre.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Cronología
@@ -36,4 +36,6 @@ Volver a [[Mapa del proyecto]] · Hitos: [[Hitos]]
 | 2026-11-15 | Limpieza de tests | **v0.10.0** (PR #25–#28) |
 | 2026-11-17/18 | [[ui-first-run]] | PR #29, #30 (sin versión) |
 | 2026-11-20 | Kernel panic del Mac mini por saturación (otros proyectos) | — |
-| 2026-12-04 | Vault de Obsidian y revisión de estado → [[Estado del proyecto]] | — |
+| 2026-12-04 | Vault de Obsidian y revisión de estado → [[Estado del proyecto]] | PR #31 |
+| 2026-12-05 | [[Primer usuario real - tú y tu entorno]]; Developer ID y notarización; memoria medida → [[Perfil para Macs de 8 GB]] | — |
+| 2026-12-06 | [[memory-diagnostics]] | PR #32 |

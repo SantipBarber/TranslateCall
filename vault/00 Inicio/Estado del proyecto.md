@@ -4,7 +4,7 @@ status: vigente
 fecha: 2026-12-04
 tags: [estado, resumen, inicio]
 summary: Foto del proyecto a 2026-12-04 — qué funciona, con qué cifras, qué está a medias y qué falta para que sea un producto.
-updated: 2026-12-04
+updated: 2026-12-06
 ---
 
 # Estado del proyecto · 2026-12-04
@@ -14,7 +14,10 @@ Volver a [[Mapa del proyecto]] · Siguiente paso: [[Hoja de ruta hacia v1.0]]
 ## En una línea
 **TranslateCall v0.10.0 + asistente (sin versionar)** traduce llamadas ES↔EN en ambos sentidos, en el Mac, con la voz clonada del usuario, en **~1,2–1,4 s** de fin de frase a primer audio. El motor está maduro y medido; **el producto (distribución, validación real, legal, negocio) está sin empezar**.
 
-## Repo
+## Al día 2026-12-06
+- Fusionadas PR #31 (este vault) y #32 ([[memory-diagnostics]]). Firma Developer ID y notarización listas ([[Distribución y lanzamiento]]). Primera prueba fuera del Mac de desarrollo: MacBook de 8 GB de Nerea, 2026-12-06 ([[Perfil para Macs de 8 GB]]).
+
+## Repo (2026-12-04)
 - `main` = 402d2eb (PR #30, 2026-11-18), limpio. Último tag **v0.10.0** (2026-11-15). En `[Unreleased]`: [[ui-first-run]].
 - 30 PR fusionadas desde el 2026-10-03; ~23 000 líneas de app y ~23 000 de tests (1 154 tests). Ramas remotas viejas: `feat/m9-ui-first-run`, `fix/ui-f2-rehearsal-alerts` (ya fusionadas, se pueden borrar).
 - Sin actividad desde el 2026-11-18 (16 días).
