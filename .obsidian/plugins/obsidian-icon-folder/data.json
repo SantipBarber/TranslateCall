@@ -1,0 +1,119 @@
+{
+  "settings": {
+    "migrated": 6,
+    "iconPacksPath": ".obsidian/icons",
+    "fontSize": 16,
+    "emojiStyle": "native",
+    "iconColor": null,
+    "recentlyUsedIcons": [],
+    "recentlyUsedIconsSize": 5,
+    "rules": [],
+    "extraMargin": {
+      "top": 0,
+      "right": 4,
+      "bottom": 0,
+      "left": 0
+    },
+    "iconInTabsEnabled": true,
+    "iconInTitleEnabled": true,
+    "iconInTitlePosition": "above",
+    "iconInFrontmatterEnabled": false,
+    "iconInFrontmatterFieldName": "icon",
+    "iconColorInFrontmatterFieldName": "iconColor",
+    "iconsBackgroundCheckEnabled": false,
+    "iconsInNotesEnabled": true,
+    "iconsInLinksEnabled": true,
+    "iconIdentifier": ":",
+    "lucideIconPackType": "native",
+    "debugMode": false,
+    "useInternalPlugins": false
+  },
+  "vault/00 Inicio": {
+    "iconName": "LiHouse",
+    "iconColor": "#E5484D"
+  },
+  "vault/01 Producto": {
+    "iconName": "LiPackage",
+    "iconColor": "#F76B15"
+  },
+  "vault/02 Arquitectura": {
+    "iconName": "LiNetwork",
+    "iconColor": "#FFB224"
+  },
+  "vault/03 Componentes": {
+    "iconName": "LiBoxes",
+    "iconColor": "#A3B33F"
+  },
+  "vault/04 Hitos": {
+    "iconName": "LiFlag",
+    "iconColor": "#30A46C"
+  },
+  "vault/05 Funcionalidades": {
+    "iconName": "LiSparkles",
+    "iconColor": "#12A594"
+  },
+  "vault/06 Decisiones": {
+    "iconName": "LiScale",
+    "iconColor": "#0090FF"
+  },
+  "vault/07 Latencia y calidad": {
+    "iconName": "LiGauge",
+    "iconColor": "#3E63DD"
+  },
+  "vault/08 Pendientes": {
+    "iconName": "LiListTodo",
+    "iconColor": "#8E4EC6"
+  },
+  "vault/09 Investigación": {
+    "iconName": "LiFlaskConical",
+    "iconColor": "#D6409F"
+  },
+  "vault/10 Forma de trabajo": {
+    "iconName": "LiWrench",
+    "iconColor": "#8D8D86"
+  },
+  "vault/11 Hacia el producto": {
+    "iconName": "LiRocket",
+    "iconColor": "#E54666"
+  },
+  "vault/_adjuntos": {
+    "iconName": "LiPaperclip",
+    "iconColor": "#8D8D86"
+  },
+  "vault": {
+    "iconName": "LiBookOpen",
+    "iconColor": "#0090FF"
+  },
+  "specs": {
+    "iconName": "LiClipboardList",
+    "iconColor": "#30A46C"
+  },
+  "docs": {
+    "iconName": "LiFileText",
+    "iconColor": "#8D8D86"
+  },
+  "reports": {
+    "iconName": "LiFileBarChart",
+    "iconColor": "#D6409F"
+  },
+  "research_notes": {
+    "iconName": "LiNotebookPen",
+    "iconColor": "#D6409F"
+  },
+  "README.md": {
+    "iconName": "LiInfo",
+    "iconColor": "#0090FF"
+  },
+  "CHANGELOG.md": {
+    "iconName": "LiHistory",
+    "iconColor": "#30A46C"
+  },
+  "ROADMAP.md": {
+    "iconName": "LiMap",
+    "iconColor": "#F76B15"
+  },
+  "CONTRIBUTING.md": {
+    "iconName": "LiUsers",
+    "iconColor": "#8D8D86"
+  }
+}

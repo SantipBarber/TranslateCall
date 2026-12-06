@@ -1,0 +1,18 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "vault",
+  "attachmentFolderPath": "vault/_adjuntos",
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "build/",
+    "TranslateCall.xcodeproj/",
+    "TranslateCallTests/",
+    "tools/bin/",
+    ".pytest_cache/",
+    ".superpowers/",
+    ".opengrep/"
+  ]
+}

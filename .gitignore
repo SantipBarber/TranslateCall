@@ -189,3 +189,10 @@ tools/bin/
 tools/bench/.venv/
 .pytest_cache/
 __pycache__/
+
+# Obsidian: estado local de la ventana
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/plugins/*/manifest.json

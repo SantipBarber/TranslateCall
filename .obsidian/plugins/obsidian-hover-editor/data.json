@@ -1,0 +1,17 @@
+{
+  "defaultMode": "preview",
+  "autoPin": "onMove",
+  "triggerDelay": 250,
+  "closeDelay": 600,
+  "autoFocus": true,
+  "rollDown": false,
+  "snapToEdges": true,
+  "initialHeight": "560px",
+  "initialWidth": "680px",
+  "showViewHeader": true,
+  "imageZoom": true,
+  "hoverEmbeds": true,
+  "footnotes": "never",
+  "headings": "always",
+  "blocks": "never"
+}
