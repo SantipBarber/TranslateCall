@@ -6,6 +6,8 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 
 ## [Unreleased]
 
+## [0.11.1] — 2026-12-06 — Setup: BlackHole installs from the assistant
+
 ### Added
 - The setup assistant installs BlackHole 2ch itself: it downloads the official package (latest version from Homebrew's cask data, pinned 0.7.1 as fallback), checks its checksum, signature and notarization, and installs it with one password prompt — no website, Terminal or Homebrew.
 
