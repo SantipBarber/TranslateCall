@@ -106,7 +106,7 @@ nonisolated struct SignedPackageVerifier: PackageVerifying {
     }
 }
 
-nonisolated enum AdminPackageInstaller: PrivilegedPackageInstalling {
+nonisolated struct AdminPackageInstaller: PrivilegedPackageInstalling {
     static let prompt = "TranslateCall is installing BlackHole, the audio cable it needs for calls."
 
     /// The path goes into an AppleScript string literal; `quoted form of` does the shell quoting.
