@@ -58,7 +58,8 @@ struct AudioDriverStepView: View {
             progressRow(String(localized: "Installing — enter your Mac password"))
         case .failed(let reason):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(reason).font(.system(size: 12)).foregroundStyle(Theme.Status.orange)
+                Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.Status.orange)
+                Text(reason).font(.system(size: 12)).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Link("Download manually", destination: Self.downloadURL).font(.system(size: 12))
             }
@@ -70,6 +71,7 @@ struct AudioDriverStepView: View {
             ProgressView().controlSize(.small)
             Text(text).font(.system(size: 12)).foregroundStyle(.secondary)
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var flow: some View {
