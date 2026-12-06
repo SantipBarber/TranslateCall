@@ -74,7 +74,12 @@ nonisolated struct URLSessionPackageDownloader: PackageDownloading {
         }
         let destination = directory.appendingPathComponent(url.lastPathComponent)
         try? FileManager.default.removeItem(at: destination)
-        try FileManager.default.moveItem(at: temporary, to: destination)
+        do {
+            try FileManager.default.moveItem(at: temporary, to: destination)
+        } catch {
+            try? FileManager.default.removeItem(at: temporary)
+            throw error
+        }
         return destination
     }
 }
@@ -126,7 +131,7 @@ nonisolated struct AdminPackageInstaller: PrivilegedPackageInstalling {
     private static func run(script: String) async throws {
         let result = try await runProcess("/usr/bin/osascript", ["-e", script])
         guard result.status != 0 else { return }
-        if result.stderr.contains("-128") { throw InstallError.cancelled }
+        if result.stderr.contains("(-128)") { throw InstallError.cancelled }
         throw InstallError.installerFailed(result.stderr.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 }

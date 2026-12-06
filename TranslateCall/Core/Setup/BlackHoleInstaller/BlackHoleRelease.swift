@@ -22,9 +22,11 @@ nonisolated struct BlackHoleRelease: Equatable, Sendable {
               let version = object["version"] as? String,
               let urlString = object["url"] as? String,
               let sha256 = object["sha256"] as? String,
+              version.range(of: #"^[0-9]+(\.[0-9]+){0,3}$"#, options: .regularExpression) != nil,
               let url = URL(string: urlString),
               url.scheme == "https",
               url.host == "existential.audio",
+              url.user == nil, url.password == nil, url.port == nil, url.query == nil, url.fragment == nil,
               url.path == "/downloads/BlackHole2ch-\(version).pkg",
               sha256.count == 64,
               sha256.allSatisfy({ $0.isASCII && $0.isHexDigit })
@@ -42,7 +44,7 @@ nonisolated struct CaskAPIReleaseResolver: BlackHoleReleaseResolving {
     static let apiURL = URL(string: "https://formulae.brew.sh/api/cask/blackhole-2ch.json")!
 
     private let fetch: @Sendable (URL) async throws -> Data
-    private let logger = Logger(subsystem: LogExporter.subsystem, category: "BlackHoleInstaller")
+    private let logger = Logger(subsystem: LogExporter.subsystem, category: "Setup")
 
     init(fetch: @escaping @Sendable (URL) async throws -> Data = CaskAPIReleaseResolver.defaultFetch) {
         self.fetch = fetch

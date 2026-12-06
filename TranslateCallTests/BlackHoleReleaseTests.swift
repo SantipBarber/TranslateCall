@@ -31,10 +31,24 @@ struct BlackHoleReleaseTests {
         #expect(BlackHoleRelease.fromCaskJSON(json(version: "0.8.0")) == nil)
         #expect(BlackHoleRelease.fromCaskJSON(json(sha: String(good.dropLast()))) == nil)
         #expect(BlackHoleRelease.fromCaskJSON(json(sha: String(good.dropLast()) + "g")) == nil)
+        #expect(BlackHoleRelease.fromCaskJSON(json(
+            version: "0.7.1/../../x",
+            url: "https://existential.audio/downloads/BlackHole2ch-0.7.1/../../x.pkg")) == nil)
+        for bad in ["https://user:pw@existential.audio/downloads/BlackHole2ch-0.7.1.pkg",
+                    "https://existential.audio:8443/downloads/BlackHole2ch-0.7.1.pkg",
+                    "https://existential.audio/downloads/BlackHole2ch-0.7.1.pkg?x=1",
+                    "https://existential.audio/downloads/BlackHole2ch-0.7.1.pkg#frag"] {
+            #expect(BlackHoleRelease.fromCaskJSON(json(url: bad)) == nil, "\(bad)")
+        }
         #expect(BlackHoleRelease.fromCaskJSON(json(sha: nil)) == nil)
         #expect(BlackHoleRelease.fromCaskJSON(json(version: nil)) == nil)
         #expect(BlackHoleRelease.fromCaskJSON(json(url: nil)) == nil)
         #expect(BlackHoleRelease.fromCaskJSON(Data("not json".utf8)) == nil)
+    }
+
+    @Test func uppercaseShaIsAcceptedAndLowercased() {
+        let release = BlackHoleRelease.fromCaskJSON(json(sha: BlackHoleRelease.pinned.sha256.uppercased()))
+        #expect(release?.sha256 == BlackHoleRelease.pinned.sha256)
     }
 
     @Test func resolverFallsBackWhenFetchThrows() async {
