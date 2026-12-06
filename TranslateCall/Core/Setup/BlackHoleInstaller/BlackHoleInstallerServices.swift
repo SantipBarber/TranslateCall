@@ -1,15 +1,15 @@
 import CryptoKit
 import Foundation
 
-protocol PackageDownloading: Sendable {
+nonisolated protocol PackageDownloading: Sendable {
     func download(_ url: URL, to directory: URL) async throws -> URL
 }
 
-protocol PackageVerifying: Sendable {
+nonisolated protocol PackageVerifying: Sendable {
     func verify(_ file: URL, sha256: String) async throws
 }
 
-protocol PrivilegedPackageInstalling: Sendable {
+nonisolated protocol PrivilegedPackageInstalling: Sendable {
     func install(_ file: URL) async throws
 }
 

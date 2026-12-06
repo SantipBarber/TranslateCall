@@ -35,7 +35,7 @@ nonisolated struct BlackHoleRelease: Equatable, Sendable {
     }
 }
 
-protocol BlackHoleReleaseResolving: Sendable {
+nonisolated protocol BlackHoleReleaseResolving: Sendable {
     /// The API release, or the pinned one when the API fails or answers something unexpected. Never throws.
     func resolve() async -> BlackHoleRelease
 }
