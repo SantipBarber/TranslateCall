@@ -16,7 +16,7 @@
 - Cask API: `https://formulae.brew.sh/api/cask/blackhole-2ch.json`, fields `version`, `url`, `sha256`.
 - Accepted URL: scheme `https`, host `existential.audio`, path exactly `/downloads/BlackHole2ch-<version>.pkg`; sha256 = 64 hex chars (case-insensitive, stored lowercased).
 - Signature check strings: `Developer ID Installer: Existential Audio Inc. (Q5C99V536K)` and `Notarization: trusted by the Apple notary service`.
-- Privileged command: `/usr/sbin/installer -pkg <file> -target / && /usr/bin/killall coreaudiod`; prompt text `TranslateCall is installing BlackHole, the audio cable it needs for calls.`; AppleScript error `-128` = user cancelled.
+- Privileged command: `/usr/sbin/installer -pkg <file> -target / && { /usr/bin/killall coreaudiod; true; }`; prompt text `TranslateCall is installing BlackHole, the audio cable it needs for calls.`; AppleScript error `-128` = user cancelled.
 - Logger: `Logger(subsystem: LogExporter.subsystem, category: "Setup")`, values `privacy: .public`. Never log a password.
 - UI copy in English, like the rest of the app. Manual link stays `https://existential.audio/blackhole/`; source link `https://github.com/ExistentialAudio/BlackHole`.
 - Branch `feat/blackhole-installer`. CHANGELOG `[Unreleased]` › Added entry is part of Task 3. Gate: `just pr`.

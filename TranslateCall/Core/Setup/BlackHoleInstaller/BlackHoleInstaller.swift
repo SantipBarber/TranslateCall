@@ -56,13 +56,13 @@ final class BlackHoleInstaller: ObservableObject {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let release = await resolver.resolve()
-        let source = release.source == .api ? "api" : "pinned"
-        let tag = "version \(release.version) (source \(source))"
+        let tag = "version \(release.version) (source \(release.source == .api ? "api" : "pinned"))"
         logger.notice("BlackHole install: resolved \(tag, privacy: .public)")
 
         let file: URL
         do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                    attributes: [.posixPermissions: 0o700])
             logger.notice("BlackHole install: downloading \(tag, privacy: .public)")
             file = try await downloader.download(release.url, to: directory)
         } catch {

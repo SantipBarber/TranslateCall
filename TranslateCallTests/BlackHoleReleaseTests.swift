@@ -73,7 +73,7 @@ struct BlackHoleReleaseTests {
         #expect(script.contains(#"it's \"x\".pkg"#))
         #expect(script.contains("with administrator privileges"))
         #expect(script.contains(AdminPackageInstaller.prompt))
-        #expect(script.contains("killall coreaudiod"))
+        #expect(script.contains("-target / && { /usr/bin/killall coreaudiod; true; }"))
         let backslash = AdminPackageInstaller.appleScript(for: URL(fileURLWithPath: "/tmp/a\\b.pkg"))
         #expect(backslash.contains(#"/tmp/a\\b.pkg"#))
     }
@@ -92,5 +92,27 @@ struct BlackHoleReleaseTests {
         await #expect(throws: InstallError.untrustedSignature) {
             try await SignedPackageVerifier().verify(file, sha256: right)
         }
+    }
+
+    @Test func signatureParserAcceptsRealOutputAndRejectsSpoofs() {
+        let real = """
+            Package "BlackHole2ch-0.6.1.pkg":
+               Status: signed by a developer certificate issued by Apple for distribution
+               Notarization: trusted by the Apple notary service
+               Signed with a trusted timestamp on: 2025-01-01 10:00:00 +0000
+               Certificate Chain:
+                1. Developer ID Installer: Existential Audio Inc. (Q5C99V536K)
+                   Expires: 2030-01-01 10:00:00 +0000
+                2. Developer ID Certification Authority
+            """
+        #expect(SignedPackageVerifier.outputIsTrusted(real))
+        let spoofedName = real.replacingOccurrences(
+            of: "Existential Audio Inc. (Q5C99V536K)", with: "X Existential Audio Inc. (Q5C99V536K) (OTHER)")
+        #expect(!SignedPackageVerifier.outputIsTrusted(spoofedName))
+        let embedded = "Notarization: not notarized (Notarization: trusted by the Apple notary service)\n"
+            + "   Certificate Chain:\n    1. Developer ID Installer: Existential Audio Inc. (Q5C99V536K)\n"
+        #expect(!SignedPackageVerifier.outputIsTrusted(embedded))
+        let notFirst = real.replacingOccurrences(of: "1. Developer ID Installer", with: "2. Developer ID Installer")
+        #expect(!SignedPackageVerifier.outputIsTrusted(notFirst))
     }
 }

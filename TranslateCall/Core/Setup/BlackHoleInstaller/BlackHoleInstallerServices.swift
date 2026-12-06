@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 
 nonisolated protocol PackageDownloading: Sendable {
+    @concurrent
     func download(_ url: URL, to directory: URL) async throws -> URL
 }
 
@@ -66,6 +67,7 @@ private nonisolated final class ErrBox: @unchecked Sendable {
 }
 
 nonisolated struct URLSessionPackageDownloader: PackageDownloading {
+    @concurrent
     func download(_ url: URL, to directory: URL) async throws -> URL {
         let (temporary, response) = try await URLSession.shared.download(from: url)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
@@ -85,17 +87,24 @@ nonisolated struct URLSessionPackageDownloader: PackageDownloading {
 }
 
 nonisolated struct SignedPackageVerifier: PackageVerifying {
-    static let requiredSignatures = [
-        "Developer ID Installer: Existential Audio Inc. (Q5C99V536K)",
-        "Notarization: trusted by the Apple notary service"
-    ]
+    static let requiredCertificate = "Developer ID Installer: Existential Audio Inc. (Q5C99V536K)"
+    static let requiredNotarization = "Notarization: trusted by the Apple notary service"
 
+    /// True when `pkgutil --check-signature` output has the required leaf certificate (a trimmed line
+    /// `1. <name>`) and the notarization line, each as a whole line (not a substring anywhere).
+    static func outputIsTrusted(_ output: String) -> Bool {
+        let lines = output.split(whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        return lines.contains("1. " + requiredCertificate) && lines.contains(requiredNotarization)
+    }
+
+    @concurrent
     func verify(_ file: URL, sha256: String) async throws {
         let actual = try Self.sha256Hex(of: file)
         guard actual == sha256.lowercased() else { throw InstallError.checksumMismatch }
         let result = try await runProcess("/usr/sbin/pkgutil", ["--check-signature", file.path])
         guard result.status == 0,
-              Self.requiredSignatures.allSatisfy({ result.stdout.contains($0) })
+              Self.outputIsTrusted(result.stdout)
         else { throw InstallError.untrustedSignature }
     }
 
@@ -120,7 +129,7 @@ nonisolated struct AdminPackageInstaller: PrivilegedPackageInstalling {
             .replacingOccurrences(of: "\\", with: "\\\\")
             .replacingOccurrences(of: "\"", with: "\\\"")
         return "do shell script \"/usr/sbin/installer -pkg \" & quoted form of \"\(path)\""
-            + " & \" -target / && /usr/bin/killall coreaudiod\""
+            + " & \" -target / && { /usr/bin/killall coreaudiod; true; }\""
             + " with administrator privileges with prompt \"\(prompt)\""
     }
 
