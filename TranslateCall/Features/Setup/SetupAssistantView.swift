@@ -85,10 +85,7 @@ struct SetupAssistantView: View {
                                 onAllowMicrophone: allowMicrophone, onAllowScreenRecording: allowScreenRecording,
                                 onReopen: requester.relaunch)
         case .audioDriver:
-            AudioDriverStepView(isPresent: setupManager.isBlackHolePresent,
-                                hasOtherBlackHole: setupManager.hasOtherBlackHole,
-                                onDownload: { NSWorkspace.shared.open(AudioDriverStepView.downloadURL) },
-                                onCheckAgain: refresh)
+            AudioDriverStep(setupManager: setupManager, onCheckAgain: refresh)
         case .callAppMic:
             CallAppMicStepView(monitor: model.monitor, selectedBundleID: setupManager.selectedCaptureBundleID,
                                hasChoice: setupManager.hasCallAppChoice,
@@ -166,5 +163,27 @@ struct SetupAssistantView: View {
             requester.requestScreenRecording()
             refresh()
         }
+    }
+}
+
+/// Owns the BlackHole installer for step 2. A wrapper because `@StateObject` cannot capture
+/// the environment's `setupManager` at init; it is passed in instead.
+private struct AudioDriverStep: View {
+    let setupManager: SetupManager
+    let onCheckAgain: () -> Void
+    @StateObject private var installer: BlackHoleInstaller
+
+    init(setupManager: SetupManager, onCheckAgain: @escaping () -> Void) {
+        self.setupManager = setupManager
+        self.onCheckAgain = onCheckAgain
+        _installer = StateObject(wrappedValue: BlackHoleInstaller.live(onInstalled: { setupManager.checkBlackHole() }))
+    }
+
+    var body: some View {
+        AudioDriverStepView(isPresent: setupManager.isBlackHolePresent,
+                            hasOtherBlackHole: setupManager.hasOtherBlackHole,
+                            phase: installer.phase,
+                            onInstall: { Task { await installer.install() } },
+                            onCheckAgain: onCheckAgain)
     }
 }

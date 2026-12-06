@@ -3,10 +3,12 @@ import SwiftUI
 /// Step 2: install BlackHole 2ch (REQ-FR-20, 21).
 struct AudioDriverStepView: View {
     static let downloadURL = URL(string: "https://existential.audio/blackhole/")!
+    static let sourceURL = URL(string: "https://github.com/ExistentialAudio/BlackHole")!
 
     let isPresent: Bool
     let hasOtherBlackHole: Bool
-    let onDownload: () -> Void
+    let phase: BlackHoleInstaller.Phase
+    let onInstall: () -> Void
     let onCheckAgain: () -> Void
 
     var body: some View {
@@ -19,10 +21,54 @@ struct AudioDriverStepView: View {
                     """))
             CardBox { flow.padding(.vertical, 14).padding(.horizontal, 12) }
             detection
+            if !isPresent { progress }
             HStack(spacing: 8) {
-                Button("Download BlackHole 2ch", action: onDownload).buttonStyle(.borderedProminent)
+                if !isPresent {
+                    Button("Install BlackHole 2ch", action: onInstall)
+                        .buttonStyle(.borderedProminent)
+                        .disabled(!canInstall)
+                }
                 Button("Check again", action: onCheckAgain)
             }
+            HStack(spacing: 4) {
+                Text("BlackHole by Existential Audio · GPL-3.0 ·")
+                Link("Source code", destination: Self.sourceURL)
+            }
+            .font(.system(size: 11)).foregroundStyle(.secondary)
+        }
+    }
+
+    private var canInstall: Bool {
+        switch phase {
+        case .idle, .failed: true
+        case .downloading, .verifying, .installing: false
+        }
+    }
+
+    @ViewBuilder
+    private var progress: some View {
+        switch phase {
+        case .idle:
+            EmptyView()
+        case .downloading:
+            progressRow(String(localized: "Downloading…"))
+        case .verifying:
+            progressRow(String(localized: "Checking the installer…"))
+        case .installing:
+            progressRow(String(localized: "Installing — enter your Mac password"))
+        case .failed(let reason):
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(reason).font(.system(size: 12)).foregroundStyle(Theme.Status.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+                Link("Download manually", destination: Self.downloadURL).font(.system(size: 12))
+            }
+        }
+    }
+
+    private func progressRow(_ text: String) -> some View {
+        HStack(spacing: 8) {
+            ProgressView().controlSize(.small)
+            Text(text).font(.system(size: 12)).foregroundStyle(.secondary)
         }
     }
 
@@ -92,8 +138,7 @@ struct AudioDriverStepView: View {
     private var detail: String? {
         isPresent ? nil
             : String(localized: """
-                Download the installer, run it, then come back. \
-                TranslateCall checks again automatically.
+                TranslateCall downloads the official installer and asks for your Mac password once.
                 """)
     }
 }
