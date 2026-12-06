@@ -34,7 +34,17 @@ Ver [[Perfil para Macs de 8 GB]] y [[Memoria por perfil]].
 | MEM-4 | Optimizar Apple Speech como STT por defecto en 8 GB | P2 |
 | MEM-5 | Entrenar o afinar la voz fuera del Mac (Colab o similar) con frases de ejemplo | P3 |
 | MEM-6 | Verificar la Call Translation API de Apple (idiomas, macOS, audio propio) | P2 |
-| REL-1 | Quitar el Team ID antiguo `8A6PXCGB7U` del proyecto; actualizar `build-release.sh` a v0.11.0 | **P1** |
+| REL-1 | ~~Quitar el Team ID antiguo `8A6PXCGB7U` del proyecto; actualizar `build-release.sh` a v0.11.0~~ ✅ PR #33 | **P1** |
+
+## Instalación para usuarios no técnicos (2026-12-06)
+Detectado al preparar la instalación en el MacBook de Nerea.
+
+| Id | Qué | P |
+|---|---|---|
+| INST-1 | Instalar BlackHole 2ch desde la propia app, sin Terminal ni Homebrew. Hoy el paso 2 del asistente solo abre `existential.audio/blackhole/`, que pide un correo para enviar el enlace del `.pkg`. Opciones: (a) descargar el `.pkg` oficial y abrirlo con el instalador de macOS desde la app; (b) incluir el `.pkg` en el DMG, mirando antes la licencia GPL-3.0 de BlackHole; (c) a largo plazo, dispositivo de audio propio. Pide contraseña de administrador en todos los casos | **P1** |
+| INST-2 | Ajustes recomendados de Xcode: Dead Code Stripping y String Catalog Symbol Generation, en rama propia con `just pr` y bench | P3 |
+| INST-3 | Paso de archive de `build-release.sh`: aviso «command failed with exit code 0 but produced no further output», aunque el resultado es correcto; revisarlo | P3 |
+| INST-4 | Credencial de `notarytool` en el llavero que desaparece sola (dos veces el 2026-12-06); ahora se usa la clave API en `~/.private_keys/notary.env` | P3 |
 
 ## Interfaz
 | Id | Qué | P |
