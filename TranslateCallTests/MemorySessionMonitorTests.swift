@@ -130,10 +130,14 @@ import Testing
         #expect(sink.lines.last?.contains("1 samples") == true)
     }
 
-    @Test func osLogLinesReachTheExport() throws {
+    @Test func osLogLinesReachTheExport() async throws {
         let marker = "Memory test-marker-\(UUID().uuidString)"
         MemorySessionMonitor.osLog(marker)
-        let found = try LogExporter.entries().contains { $0.category == "Memory" && $0.message.contains(marker) }
+        // The OSLogStore query takes seconds; run it off the main actor so it does not stall
+        // the other main-actor suites running in parallel (their waitUntil timeouts).
+        let found = try await Task.detached {
+            try LogExporter.entries().contains { $0.category == "Memory" && $0.message.contains(marker) }
+        }.value
         #expect(found)
     }
 }

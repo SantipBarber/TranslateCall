@@ -6,6 +6,9 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 
 ## [Unreleased]
 
+### Fixed
+- Tests: the memory-diagnostics OSLogStore round trip runs off the main actor; its ~10 s query was stalling other main-actor suites and making timing tests flaky (VADProvider, VoiceProfileManagerRecording).
+
 ### Added
 - Memory diagnostics: during a session the app logs, under "Memory" in Export logs…, the machine (model, chip, RAM, macOS), the engines of each direction, its memory every 5 s, memory-pressure events and a peak/median summary at the end — to size the profile for 8 GB Macs (`specs/m9-product/memory-diagnostics/`).
 - Setup assistant window (replaces the setup sheet): a sidebar with four steps (Permissions, Audio driver, Call app microphone, Test) that resumes on the same step after macOS asks to reopen the app (M9 UI first-run, `specs/m9-product/ui-first-run/`).
