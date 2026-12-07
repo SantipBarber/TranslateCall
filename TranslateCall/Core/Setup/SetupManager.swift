@@ -47,18 +47,33 @@ final class SetupManager: ObservableObject {
     // MARK: - Private storage
 
     private let defaults: UserDefaults
+    private let deviceMonitor: DeviceMonitor
+    private let probe: () -> (present: Bool, other: Bool)
+
     // MARK: - Init
 
-    /// - Parameter defaults: UserDefaults instance. Pass a test-specific suite in unit tests.
-    init(defaults: UserDefaults = .standard) {
+    /// - Parameters:
+    ///   - defaults: UserDefaults instance. Pass a test-specific suite in unit tests.
+    ///   - deviceMonitor: Device-change source; any change re-runs `checkBlackHole()`, so an install
+    ///     finishing (or BlackHole appearing/disappearing) while the assistant is open is picked up.
+    ///   - probe: Reads BlackHole presence; injectable for tests.
+    init(defaults: UserDefaults = .standard,
+         deviceMonitor: DeviceMonitor = DeviceMonitor(),
+         probe: @escaping () -> (present: Bool, other: Bool) = {
+             (BlackHoleDevice.find() != nil, BlackHoleDevice.hasOtherBlackHole())
+         }) {
         self.defaults = defaults
+        self.deviceMonitor = deviceMonitor
+        self.probe = probe
         isSetupCompleted = defaults.bool(forKey: Self.setupCompletedKey)
         let saved = defaults.string(forKey: Self.captureAppBundleKey) ?? ""
         selectedCaptureBundleID = saved.isEmpty ? nil : saved
-        isBlackHolePresent = BlackHoleDevice.find() != nil
-        hasOtherBlackHole = BlackHoleDevice.hasOtherBlackHole()
+        let initial = probe()
+        isBlackHolePresent = initial.present
+        hasOtherBlackHole = initial.other
         currentStep = SetupStep(rawValue: defaults.integer(forKey: Self.stepKey)) ?? .permissions
         callAppMicConfirmed = defaults.bool(forKey: Self.callAppMicConfirmedKey)
+        deviceMonitor.onDevicesChanged = { [weak self] in self?.checkBlackHole() }
     }
 
     // MARK: - Call app microphone step
@@ -73,8 +88,9 @@ final class SetupManager: ObservableObject {
 
     /// Re-evaluates BlackHole presence synchronously (call on window focus).
     func checkBlackHole() {
-        isBlackHolePresent = BlackHoleDevice.find() != nil
-        hasOtherBlackHole = BlackHoleDevice.hasOtherBlackHole()
+        let state = probe()
+        isBlackHolePresent = state.present
+        hasOtherBlackHole = state.other
     }
 
     // MARK: - Capture app selection

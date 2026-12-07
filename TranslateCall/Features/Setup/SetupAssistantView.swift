@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 /// The shell of the assistant window: sidebar, the current step's content and the footer
@@ -64,6 +65,7 @@ struct SetupAssistantView: View {
     var requester: any PermissionRequesting = PermissionRequester()
     @State private var permissions = PermissionState.current()
     @State private var screenRecordingRequested = false
+    @StateObject private var installerHolder = InstallerHolder()
 
     var body: some View {
         SetupAssistantLayout(
@@ -85,10 +87,9 @@ struct SetupAssistantView: View {
                                 onAllowMicrophone: allowMicrophone, onAllowScreenRecording: allowScreenRecording,
                                 onReopen: requester.relaunch)
         case .audioDriver:
-            AudioDriverStepView(isPresent: setupManager.isBlackHolePresent,
-                                hasOtherBlackHole: setupManager.hasOtherBlackHole,
-                                onDownload: { NSWorkspace.shared.open(AudioDriverStepView.downloadURL) },
-                                onCheckAgain: refresh)
+            AudioDriverStep(setupManager: setupManager,
+                            installer: installerHolder.installer(for: setupManager),
+                            onCheckAgain: refresh)
         case .callAppMic:
             CallAppMicStepView(monitor: model.monitor, selectedBundleID: setupManager.selectedCaptureBundleID,
                                hasChoice: setupManager.hasCallAppChoice,
@@ -166,5 +167,33 @@ struct SetupAssistantView: View {
             requester.requestScreenRecording()
             refresh()
         }
+    }
+}
+
+/// Holds the BlackHole installer for the whole assistant window, so it outlives step changes.
+/// Created lazily because the environment's `setupManager` is not available at init.
+@MainActor
+private final class InstallerHolder: ObservableObject {
+    private var installer: BlackHoleInstaller?
+
+    func installer(for setupManager: SetupManager) -> BlackHoleInstaller {
+        if let installer { return installer }
+        let created = BlackHoleInstaller.live(onInstalled: { setupManager.checkBlackHole() })
+        installer = created
+        return created
+    }
+}
+
+private struct AudioDriverStep: View {
+    let setupManager: SetupManager
+    @ObservedObject var installer: BlackHoleInstaller
+    let onCheckAgain: () -> Void
+
+    var body: some View {
+        AudioDriverStepView(isPresent: setupManager.isBlackHolePresent,
+                            hasOtherBlackHole: setupManager.hasOtherBlackHole,
+                            phase: installer.phase,
+                            onInstall: { Task { await installer.install() } },
+                            onCheckAgain: onCheckAgain)
     }
 }

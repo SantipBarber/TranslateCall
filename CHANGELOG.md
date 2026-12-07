@@ -6,8 +6,14 @@ From 0.9.0 on, each release is also a git tag (`v0.9.0`). Add an entry with ever
 
 ## [Unreleased]
 
+## [0.11.1] — 2026-12-06 — Setup: BlackHole installs from the assistant
+
+### Added
+- The setup assistant installs BlackHole 2ch itself: it downloads the official package (latest version from Homebrew's cask data, pinned 0.7.1 as fallback), checks its checksum, signature and notarization, and installs it with one password prompt — no website, Terminal or Homebrew.
+
 ### Changed
 - `just release` builds a DMG signed with Developer ID and notarized (app and DMG), named after `MARKETING_VERSION`; the script checks the certificate and the notarytool profile first and no longer hides archive failures. The project-level team is now the same as the app's (8H8Q5Q22R6).
+- `just release` can notarize with an App Store Connect API key (`~/.private_keys/notary.env`: `NOTARY_KEY_ID`, `NOTARY_ISSUER`, `NOTARY_KEY_PATH`) instead of the keychain profile, which kept disappearing from the keychain.
 
 ## [0.11.0] — 2026-12-06 — M9 Product: setup assistant, memory diagnostics
 

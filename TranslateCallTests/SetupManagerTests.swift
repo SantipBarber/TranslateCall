@@ -195,4 +195,16 @@ struct SetupManagerBundleSelectionTests {
         manager.confirmCallAppMic()
         #expect(manager.isCallAppMicDone)
     }
+
+    @Test("a device change re-checks BlackHole (detection after install)")
+    func deviceChangeRechecksBlackHole() {
+        var present = false
+        let monitor = DeviceMonitor()
+        let manager = SetupManager(defaults: makeDefaults(), deviceMonitor: monitor,
+                                   probe: { (present, false) })
+        #expect(!manager.isBlackHolePresent)
+        present = true
+        monitor.onDevicesChanged?()
+        #expect(manager.isBlackHolePresent)
+    }
 }
